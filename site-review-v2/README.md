@@ -1,6 +1,6 @@
 # EVC Site Review Studio V2 (รุ่นทดสอบ พัฒนาต่อจาก V1)
 
-V1 (Baseline) เก็บไว้ครบที่ `site-review/` และ git tag `v1-baseline` V2 อยู่ที่ `site-review-v2/` ห้ามนำ V2 ไปแทน V1 ก่อนได้รับการยืนยัน
+V1 (Baseline) เก็บไว้ครบที่ `site-review/` และ commit `3c538e6` V2 อยู่ที่ `site-review-v2/` ห้ามนำ V2 ไปแทน V1 ก่อนได้รับการยืนยัน
 
 ## V2 เพิ่มอะไร
 - Brief A4 แนวตั้ง 210 × 297 / แนวนอน 297 × 210 มม. สลับได้ และยังใช้หน้า 16:9 เดิมได้
