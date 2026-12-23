@@ -32,6 +32,7 @@
 |---|---|
 | IndexedDB `evc-site-review-studio` / `drafts` | `current`, `project-shelf`, `project-<id>` (เดิม) |
 | localStorage | `evc-review-v1`, `evc-survey-author`, `evc-site-ai-profiles-v1` (เดิม) |
+| คำตอบใหม่ในแบบสำรวจ | เก็บใน `intake` เดิม V20 เปิดได้แต่ไม่แสดงช่องที่เพิ่ม |
 | เพิ่มใหม่ | `current-at`, `evc-review-v1-at` (เวลาบันทึก), `evc-site-ui-v1` (ตัวเลือกย่อรูป), `current-unreadable` (สำเนาร่างที่อ่านไม่ได้ ไม่ลบทิ้ง) |
 
 ## โครงสร้าง `src/`
@@ -42,6 +43,8 @@
 - `js/document.js` HTML ของหน้า 16:9
 - `js/editor.js` แท็บ รูป เครื่องหมาย เลเยอร์ และการสัมผัส
 - `js/intake.js` แบบสำรวจ รายงาน Jubili และทางลัด AI (ยกมาจาก V20)
+- `js/forms.js`, `css/forms.css` แบบฟอร์ม After Customer Visit (A4) และ Application Form (Letter) หัวข้อเป็นข้อความคงที่ตามฟอร์ม EVC คำตอบดึงจากแบบสำรวจ
+- `assets/fonts/` ฟอนต์ Prompt (สัญญาอนุญาต OFL) ฝังในไฟล์
 - `js/export.js` PDF และการพิมพ์
 - `js/host.js`, `js/shell.js` กล่องถาม การแชร์ เมนู และการเริ่มระบบ
 

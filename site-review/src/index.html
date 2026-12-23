@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#1b1b1d">
 <meta name="format-detection" content="telephone=no">
 <link rel="stylesheet" href="css/document.css">
+<link rel="stylesheet" href="css/forms.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-tab="photo">
@@ -124,6 +125,7 @@
 <dialog id="dlg" class="modal"><h2>ตรวจความครบถ้วน</h2><div id="reviewList"></div><p class="small">การตรวจเอกสารไม่ใช่การรับรองความปลอดภัยทางวิศวกรรม</p><div class="dialog-actions"><button type="button" id="close">ปิด</button><button type="button" class="primary" id="ready">ทำเครื่องหมายพร้อมส่งตรวจ</button></div></dialog>
 <dialog id="askDialog" class="modal" aria-labelledby="askTitle"><form method="dialog" id="askForm"><h2 id="askTitle"></h2><p id="askText"></p><div id="askFields"></div><p id="askError" class="intake-error" role="alert"></p><div class="dialog-actions"><button type="button" id="askCancel">ยกเลิก</button><button type="submit" id="askOk" class="primary">ตกลง</button></div></form></dialog>
 <dialog id="pdfDialog" class="modal" aria-labelledby="pdfTitle"><h2 id="pdfTitle">ส่งออก PDF</h2><div id="pdfWarn"></div><div id="pdfPages" class="survey-checkboxes"></div>
+ <details id="pdfPreviewBox" class="intake-evidence"><summary>ดูตัวอย่างเอกสาร</summary><div id="pdfPreview"></div></details>
  <div class="stack"><button type="button" class="primary" id="pdfMake">สร้างไฟล์ PDF</button><button type="button" id="pdfPrint">พิมพ์ / บันทึกผ่านระบบ</button></div>
  <p class="small" id="pdfNote"></p><p id="pdfState" role="status"></p>
  <div class="pair" id="pdfReady" hidden><button type="button" class="primary" id="pdfShare">แชร์ไฟล์</button><button type="button" id="pdfDownload">ดาวน์โหลด</button><button type="button" id="pdfDrive" data-drive>เก็บลง Drive</button></div>
@@ -166,7 +168,7 @@
  <p class="small">คัดลอกเฉพาะข้อความที่เลือกไปวางใน ChatGPT เอง ไม่ส่งข้อมูล รูป หรือคำสั่งอัตโนมัติ</p>
  <div class="intake-toolbar"><button id="copyVisit">คัดลอกข้อความสำหรับ After Visit</button><button id="copyJubili" type="button">คัดลอกบันทึก Jubili</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">เปิด ChatGPT</a></div>
  <div id="copyFallback" hidden><label for="visitPrompt">คัดลอกข้อความนี้ด้วยตนเอง</label><textarea rows="7" id="visitPrompt" readonly style="width:100%"></textarea></div>
- <div class="intake-grid"><label class="wide">ข้อความ After Visit ที่แก้แล้ว (ไม่บังคับ)<textarea id="manualVisit" rows="6" maxlength="15000" placeholder="วางคำตอบที่ตรวจทานแล้ว หรือเขียนเอง"></textarea></label></div>
+ <div class="intake-grid"><label class="wide">ข้อความสรุปใต้หัวข้อ After Customer Visit (เว้นว่างไว้ แอปจะสรุปจากคำตอบให้)<textarea id="manualVisit" rows="6" maxlength="15000" placeholder="วางคำตอบที่ตรวจทานแล้ว หรือเขียนเอง"></textarea></label></div><button type="button" class="block" id="draftVisit">ดึงคำตอบมาสรุปให้ แล้วแก้ต่อ</button>
  <h3>08 · ออกเอกสาร</h3><div class="intake-toolbar"><button id="printAfter">After Visit</button><button id="printApplication">Application Form</button><button class="primary" id="printBrief">Brief</button></div>
  <p class="small">เลือกเอกสาร แล้วเลือกสร้างไฟล์ PDF เพื่อแชร์ หรือพิมพ์ผ่านระบบ ไม่มีการอัปโหลดอัตโนมัติ</p></section>
  <div class="intake-foot"><button type="button" id="validatePack">ตรวจความครบถ้วน</button><button type="button" class="primary" id="saveLocalPack">เก็บในแฟ้มร่าง</button></div>
@@ -188,6 +190,7 @@
 <script src="js/document.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/intake.js"></script>
+<script src="js/forms.js"></script>
 <script src="js/export.js"></script>
 <script src="config.js"></script>
 <script src="js/drive.js"></script>

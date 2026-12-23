@@ -219,3 +219,4 @@ button,.btn,summary,.menu>*,label{-webkit-user-select:none;user-select:none}
 .colors{margin-top:8px}.colors button{display:grid;place-items:center;padding:0}.colors i{width:24px;height:24px;border-radius:50%;border:1px solid #9a9aa1}
 .layout-icon.threeportrait{grid-template-columns:repeat(3,20%);justify-content:center}.layout-icon.fourportrait{grid-template-columns:repeat(4,17%);justify-content:center}
 #pdfReady{flex-wrap:wrap}#pdfReady>*{flex:1 1 40%}#driveStatus:empty{display:none}#driveOrigin{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+#pdfPreview{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line)}#pdfPreview>article{transform-origin:0 0}#pdfPreview a{pointer-events:none}
