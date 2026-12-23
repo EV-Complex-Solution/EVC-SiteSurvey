@@ -1,0 +1,26 @@
+/* After Customer Visit and Application Form, set to match EVC's own documents. */
+@font-face{font-family:'EVC Prompt';font-weight:300;font-display:swap;src:url(../assets/fonts/prompt-thai-300-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'EVC Prompt';font-weight:300;font-display:swap;src:url(../assets/fonts/prompt-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2022,U+2026,U+20AC}
+@font-face{font-family:'EVC Prompt';font-weight:400;font-display:swap;src:url(../assets/fonts/prompt-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'EVC Prompt';font-weight:400;font-display:swap;src:url(../assets/fonts/prompt-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2022,U+2026,U+20AC}
+@font-face{font-family:'EVC Prompt';font-weight:500;font-display:swap;src:url(../assets/fonts/prompt-thai-500-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'EVC Prompt';font-weight:500;font-display:swap;src:url(../assets/fonts/prompt-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2022,U+2026,U+20AC}
+@page formLetter{size:letter;margin:0}
+.after-doc,.form-doc{background:#fff;color:#111;font:300 15px/1.55 'EVC Prompt','Noto Sans Thai',Arial,sans-serif;text-align:left;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact;letter-spacing:0}
+@page afterDoc{size:A4;margin:12mm 0}@page afterDoc:first{margin:0 0 8mm}
+.after-doc{page:afterDoc;width:794px}#pdfPreview .after-body,#exportArea .after-body{padding-bottom:46px}.after-body{padding:26px 46px 0}
+.after-doc p{margin:0 0 4px}.after-doc h1{font-size:23px;font-weight:300;line-height:1.4;margin:0 0 4px}.after-doc .thai{font-size:19px;margin:0 0 6px}.after-doc .by{margin:0 0 5px}
+.after-doc h2{font-size:19px;font-weight:500;line-height:1.4;margin:22px 0 7px}.after-doc h3{font-size:15px;font-weight:500;margin:2px 0 4px}.after-doc p+h2:first-of-type{margin-top:10px}
+.after-doc a{color:#1155cc;text-decoration:none;border-bottom:1px solid #1155cc}.after-doc .photos-link{margin-top:22px}
+.evidence{break-inside:avoid;margin:18px 0 0}.evidence img{max-width:100%;max-height:420px}
+.form-doc{page:formLetter;width:816px}
+.form-page{-webkit-box-decoration-break:clone;box-decoration-break:clone}.page-break{break-before:page}
+.form-head{position:relative;height:86px;border-bottom:3px solid #e60018;overflow:hidden}.form-head img{display:block;width:560px;height:96px;margin-top:-6px}
+.form-head strong{position:absolute;right:28px;top:26px;font-size:21px;line-height:32px;font-weight:500;color:#e60018;white-space:nowrap}
+.form-body{padding:26px 66px 28px 96px;font-size:14px;line-height:1.5}
+.form-body p{margin:0 0 2.5px}.form-body h1{font-size:21px;font-weight:300;line-height:1.35;margin:0 0 6px}
+.form-body h2,.form-body .sub{font-size:15px;font-weight:400;line-height:1.5;margin:10px 0 2px}.form-body h2.near,.form-body .sub{margin-top:4px}.form-body h2.inline .opt{font-size:14px;font-weight:300}
+.form-body .place{font-size:20px;font-weight:400;margin:10px 0 3px;line-height:1.4}
+.form-body .ans{color:#e8262b}.form-body .gap{display:inline-block;width:22px}.form-body .q{display:inline-block}
+.form-body .opt{display:inline-block;margin-right:14px}.form-body .tick{width:16px;height:16px;vertical-align:-3px;margin-right:3px;overflow:visible}
+.form-body .level{padding-left:48px}.form-body .first{font-size:17px;margin:4px 0 18px}.form-body .para{margin:0 0 15px;font-size:14.5px;white-space:pre-wrap}.form-body .folder a{color:#e8262b;text-decoration:none}

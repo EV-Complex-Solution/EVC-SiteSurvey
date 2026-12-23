@@ -1,0 +1,156 @@
+/* Exported document styles: taken from V20 rule by rule, same order. UI styles live in app.css.
+   Change this file only when the printed document itself should change. */
+*{box-sizing:border-box}
+.slide,.packet-doc{color:#17181b;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{font:16px 'Noto Sans Thai',Arial,sans-serif}
+.packet-doc h1{font-size:26px;margin:0 0 5px;letter-spacing:-.6px}
+.packet-doc h2{font-size:17px;margin:0 0 15px}
+.slide{width:100%;aspect-ratio:16/9;background:white;display:flex;flex-direction:column;padding:3%;box-shadow:0 7px 24px #182e3020;container-type:inline-size;overflow:hidden}
+.slidehead{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #e60018;padding-bottom:1.1%;gap:4%;font-size:2.15cqw;font-weight:800;letter-spacing:.03em}
+.slogo{font-size:3.2cqw;color:#e60018;letter-spacing:-.08em}
+.slidetitle{font-size:3.1cqw;font-weight:800;margin:2% 0 1%;line-height:1.15}
+.slidesub{font-size:1.7cqw;color:#64656a;margin-bottom:2%}
+.photos{flex:1;min-height:0;display:grid;gap:2%;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.photos.one{grid-template-columns:1fr}
+.photo{overflow:hidden;min-height:0;position:relative;background:#f2f2f3;border:1px dashed #b9b9bf;display:grid;place-items:center;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.placeholder{text-align:center;color:#72737a;font-size:1.8cqw;padding:8px}
+.placeholder b{display:block;font-size:3.8cqw;font-weight:400}
+.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.slidefoot{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:1.2%;margin-top:2%;font-size:1.45cqw;color:#62636a;gap:6%;white-space:nowrap}
+.note{font-size:1.55cqw;white-space:pre-wrap;color:#202124;margin-top:1%;max-height:15%;overflow:auto;overflow-wrap:anywhere}
+@media print{
+@page{size: 13.333in 7.5in;margin:0}
+@page fieldDoc{size:A4 portrait;margin:0}
+@page a4p{size:210mm 297mm;margin:0}
+@page a4l{size:297mm 210mm;margin:0}
+.packet-doc{page:fieldDoc}
+.slide{width:100vw;height:56.25vw;box-shadow:none;break-after:page;page-break-after:always}
+.slide:last-child{break-after:auto;page-break-after:auto}
+.note{overflow:hidden}
+}
+.slide{padding:0 3% 2%;overflow:hidden}
+.slidehead{height:8.05cqw;flex:0 0 8.05cqw;margin:0 -3.2%;padding:0 3.2% 0 0;border:0;background:white;gap:2%;overflow:hidden;justify-content:space-between}
+.letterhead{height:100%;width:46.5%;object-fit:fill;flex-shrink:0}
+.header-title{font-size:2.05cqw;display:flex;align-items:center;gap:1.5cqw;flex:1;min-width:0;color:#1c1c1e}
+.header-title b{color:#f0001b;white-space:nowrap}
+.header-title span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.slidetitle{color:#1a1a1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:3.1cqw;margin:1.7% 0 .8%}
+.slidesub{margin-bottom:1.6%}
+.photos{min-height:0;flex:1}
+.photo{display:block;isolation:isolate;touch-action:none;background:#f2f2f3}
+.photo .photo-layer{position:absolute;inset:0;transform-origin:center center;pointer-events:none}
+.photo .photo-layer img{max-width:none;max-height:none;position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.photo .placeholder{position:absolute;inset:0;display:grid;align-content:center;justify-content:center}
+.photo .overlay{overflow:visible}
+.note{height:3.8cqw;flex:0 0 3.8cqw;max-height:none;margin:1% 0 0;overflow:auto;white-space:pre-wrap}
+.slidefoot{flex:0 0 auto;border-top:1px solid #d9d9dc;align-items:center;color:#202124;margin-top:1.2%;padding-top:1.1%;font-size:1.23cqw}
+.slidefoot .warning{color:#d50018;border:1px solid #e60018;padding:.25cqw .5cqw;font-weight:bold}
+.slidefoot .contact{font-size:1.2cqw;text-align:right}
+.slidefoot span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media print{
+.slide{aspect-ratio:16/9;width:100vw;height:56.25vw}
+.slidehead{height:8.05cqw}
+.photo{touch-action:auto}
+.note{overflow:hidden}
+}
+.header-title{flex-direction:column;align-items:flex-end;justify-content:center;gap:.4cqw;text-align:right;line-height:1.15}
+.header-title b{font-size:2.15cqw}
+.header-title span{font-size:1.8cqw;max-width:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.slidetitle{font-size:3.1cqw;line-height:1.25;min-height:3.9cqw}
+.slidesub{font-size:1.65cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photos{display:grid;gap:1.3cqw;min-height:0;flex:1;grid-template-columns:1fr;grid-template-rows:1fr}
+.photos.l-oneportrait{grid-template-columns:31%;justify-content:center}
+.photos.l-twolandscape{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos.l-twoportrait{grid-template-columns:repeat(2,30%);justify-content:center}
+.photos.l-mixed{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}
+.photos.l-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.photos.l-four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.framecard{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.framecard .photo{flex:1;min-height:0;border:1px solid #c7c7ca}
+.image-caption{flex:0 0 auto;min-height:3.7cqw;padding:.32cqw .6cqw;border:1px solid #dc001b;border-top:0;line-height:1.2;font-size:1.42cqw;overflow:hidden;max-height:4.25cqw;text-align:center;color:#17181b}
+.image-caption b{color:#bc0014;font-size:1.58cqw;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.image-caption span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.l-four .image-caption{min-height:2.9cqw;max-height:3.4cqw;font-size:1.16cqw}
+.l-four .image-caption b{font-size:1.36cqw}
+.note{height:3.4cqw;flex-basis:3.4cqw;font-size:1.35cqw}
+@media print{
+.header-title{display:flex}
+.slide{width:100vw;height:56.25vw}
+.framecard{overflow:hidden}
+.image-caption{print-color-adjust:exact}
+}
+.slidefoot [data-footer-edit]{cursor:pointer}
+.slidefoot .footer-meta{flex:1;text-align:center}
+.slidefoot .warning:empty{visibility:hidden}
+.slidefoot .footer-meta:empty{min-height:1em}
+@media print{
+.slidefoot [data-footer-edit]{outline:none!important;cursor:auto}
+}
+.packet-doc{font:14px Arial,sans-serif;padding:12mm;background:#fff;color:#161619;overflow-wrap:anywhere}
+.packet-doc h1{border-bottom:3px solid #e60018;padding-bottom:6px}
+.packet-doc dt{font-weight:bold}
+.packet-doc dd{margin:0 0 8px;white-space:pre-wrap}
+.packet-doc img{max-width:100%;max-height:110mm;object-fit:contain}
+.packet-doc .evidence{break-inside:avoid}
+.packet-doc .stamp{color:#921426}
+.brief-intake{font-size:0.94em}
+@media print{
+body.packet-print #printArea .packet-doc{display:block}
+}
+.photos{position:relative;isolation:isolate;overflow:hidden}
+.framecard{position:relative;background:#fff}
+.framecard.freeframe{position:absolute;display:flex;box-sizing:border-box}
+.framecard.freeframe .image-caption{min-height:2.3cqw;max-height:3.6cqw;font-size:1.1cqw}
+.framecard.freeframe .image-caption b{font-size:1.35cqw}
+@media print{
+.packet-doc dd{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+.photo{container-type:size}
+.photo .photo-layer{inset:auto;left:var(--photo-x,50%);top:var(--photo-y,50%);width:min(100cqw,calc(100cqh * var(--photo-ratio,1)));height:min(100cqh,calc(100cqw / var(--photo-ratio,1)));transform:translate(-50%,-50%) scale(var(--photo-zoom,1));overflow:visible}
+.photo .photo-layer[data-fit=cover]{width:max(100cqw,calc(100cqh * var(--photo-ratio,1)));height:max(100cqh,calc(100cqw / var(--photo-ratio,1)))}
+.photo .photo-layer img{object-fit:fill}
+.photo .legacy-overlay{transform-origin:center center}
+.packet-doc p{margin:1em 0}
+.brief-intake{margin:0}
+/* Fixes to V20 clipping. Position and size of everything else stay the same.
+   1. Thai vowel and tone marks above a line were cut off by overflow:hidden. */
+.slidetitle{padding-top:.25em;margin-top:calc(1.7% - .25em);min-height:calc(3.9cqw + .25em)}
+.image-caption b{padding-top:.2em;margin-top:-.2em}
+.header-title span{padding-top:.2em;margin-top:-.2em}
+/* 2. Notes were cut after two lines, which hid the measured cable total on the last page. The box now grows, up to six lines. */
+.note{height:auto;flex:0 0 auto;min-height:3.4cqw;max-height:11.4cqw;overflow:hidden}
+/* Portrait 9:16 frames, three or four in a row (added after V20). */
+.photos.l-threeportrait{grid-template-columns:repeat(3,14.4cqw);justify-content:center;gap:4cqw}
+.photos.l-fourportrait{grid-template-columns:repeat(4,14.4cqw);justify-content:center;gap:3cqw}
+.l-threeportrait .framecard:not(.freeframe) .image-caption,.l-fourportrait .framecard:not(.freeframe) .image-caption{font-size:1.15cqw}
+.l-threeportrait .framecard:not(.freeframe) .image-caption b,.l-fourportrait .framecard:not(.freeframe) .image-caption b{font-size:1.3cqw}
+
+/* A4 pages (V2). Everything is placed in millimetres: --mm is one millimetre of the page at any zoom.
+   It is written in cqw, so it must not be used inside .photo, which is a container of its own. */
+.slide.a4p{--mm:calc(100cqw / 210);aspect-ratio:210/297}
+.slide.a4l{--mm:calc(100cqw / 297);aspect-ratio:297/210}
+.slide.paper{position:relative;display:block;padding:0}
+.paper>*{position:absolute;margin:0;left:calc(var(--mm)*8);right:calc(var(--mm)*8)}
+.paper .slidehead{left:0;right:0;top:0;height:calc(var(--mm)*17);margin:0;padding:0 calc(var(--mm)*8) 0 0;gap:calc(var(--mm)*4)}
+.paper .letterhead{width:calc(var(--mm)*104)}
+.paper .header-title{gap:calc(var(--mm)*.9)}
+.paper .header-title b{font-size:calc(var(--mm)*4.5)}
+.paper .header-title span{font-size:calc(var(--mm)*3.7)}
+.paper .slidetitle{top:calc(var(--mm)*18.2);margin:0;padding:.25em 0 0;font-size:calc(var(--mm)*6);line-height:1.25;min-height:0}
+.paper .slidesub{top:calc(var(--mm)*27);margin:0;font-size:calc(var(--mm)*3.3);line-height:1.4}
+.photos.mm{display:block;top:calc(var(--mm)*33.5);bottom:calc(var(--mm)*24.5);overflow:visible}
+/* The 1px line sits outside the frame, so the photo area is exactly the locked size at every zoom. */
+.photos.mm .framecard{position:absolute;display:block;overflow:visible}
+.photos.mm .framecard .photo{width:calc(100% + 2px);height:calc(var(--photo-h) + 2px);margin:-1px}
+.photos.mm .framecard .image-caption{height:calc(var(--mm)*12.5);min-height:0;max-height:none;padding:calc(var(--mm)*.8) calc(var(--mm)*1.4);font-size:calc(var(--mm)*2.8)}
+.photos.mm .framecard .image-caption b{font-size:calc(var(--mm)*3.3)}
+.paper .placeholder{font-size:max(9px,5cqmin)}.paper .placeholder b{font-size:max(16px,11cqmin)}
+.paper .note{bottom:calc(var(--mm)*12);height:auto;min-height:0;max-height:calc(var(--mm)*(12 + var(--free,0)));font-size:calc(var(--mm)*3);line-height:1.45;overflow:hidden}
+.paper .slidefoot{bottom:calc(var(--mm)*4);height:calc(var(--mm)*7);padding:calc(var(--mm)*1.2) 0 0;font-size:calc(var(--mm)*2.6);gap:calc(var(--mm)*4)}
+.paper .slidefoot .contact{font-size:calc(var(--mm)*2.5)}
+.paper .slidefoot .warning{padding:calc(var(--mm)*.4) calc(var(--mm)*1)}
+@media print{
+.slide.a4p{page:a4p;width:210mm;height:297mm}
+.slide.a4l{page:a4l;width:297mm;height:210mm}
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>EVC Site Review Studio V2</title>
+<meta name="claude:search" content="Mobile-first site survey tool for EV charging stations by EV Complex Solution, in Thai. Fill in a site survey, place photos in A4 portrait or landscape brief pages, mark cable routes and coring points, then export a PDF. Red, black and white; a field report builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1b1b1d">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="css/document.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-tab="photo">
+<div id="app">
+<header id="topbar">
+ <div class="logo"><img id="letterheadAsset" src="assets/evc-letterhead.png" alt="EV Complex Solution"><i id="ver">V2</i></div>
+ <button type="button" id="projectChip" data-tabgo="job"><b id="pname">ยังไม่ระบุชื่อ</b><span id="storageStatus" role="status">กำลังเปิดร่าง</span></button>
+ <div class="wide"><button type="button" data-act="new">โครงการใหม่</button><button type="button" data-act="fieldPack">ข้อมูลโครงการ</button><button type="button" data-act="draftShelf">แฟ้มประวัติ</button></div>
+ <button type="button" id="save" aria-label="บันทึกแบบร่าง"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>บันทึก</span></button>
+ <button type="button" id="pdf" aria-label="ส่งออก PDF">PDF</button>
+</header>
+<aside id="sidebar" aria-label="หน้าเอกสาร"></aside>
+<main id="work">
+ <div id="pagebar"><button type="button" id="prev" aria-label="หน้าก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="pageMenu" data-tabgo="doc"><span id="pageNo"></span><b id="title"></b></button><span id="status" class="status">DRAFT</span><button type="button" id="next" aria-label="หน้าถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+ <div id="stage" aria-label="ตัวอย่างหน้าเอกสาร"></div>
+ <div id="stageTools"><span id="toolHint" role="status"></span><button type="button" id="undo" aria-label="ย้อนกลับ" title="ย้อนกลับ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12H9"/></svg></button><button type="button" id="redo" aria-label="ทำซ้ำ" title="ทำซ้ำ" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h5"/></svg></button><button type="button" id="focusFrame" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5"/></svg><span>ขยายกรอบ</span></button><button type="button" id="openViewer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><span>เต็มจอ</span></button></div>
+ <div id="reader" aria-label="อ่านทุกหน้า" hidden></div>
+ <div id="inlineEdit" hidden><label for="inlineText" id="inlineLabel"></label><textarea id="inlineText" rows="1"></textarea><button type="button" id="inlineDone">เสร็จ</button></div>
+</main>
+<nav id="tabs" role="tablist" aria-label="เมนูหลัก">
+ <button type="button" role="tab" id="tab-job" data-tab="job" aria-controls="panel-job"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v15h14V5h-3"/><path d="M8 3h8v4H8zM8 12h8M8 16h5"/></svg><span>งาน</span></button>
+ <button type="button" role="tab" id="tab-doc" data-tab="doc" aria-controls="panel-doc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="11"/><path d="M7 20h10M7 9h6"/></svg><span>เอกสาร</span></button>
+ <button type="button" role="tab" id="tab-photo" data-tab="photo" aria-controls="panel-photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 6-5 3 3 3-3 5 5"/></svg><span>รูปภาพ</span></button>
+ <button type="button" role="tab" id="tab-layer" data-tab="layer" aria-controls="panel-layer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>เลเยอร์</span></button>
+ <button type="button" role="tab" id="tab-more" data-tab="more" aria-controls="panel-more"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>เพิ่มเติม</span></button>
+</nav>
+<div id="panel">
+ <button type="button" id="grip" aria-expanded="true" aria-controls="panel" aria-label="ย่อหรือขยายแผงเครื่องมือ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+
+ <section class="tabpanel" id="panel-job" role="tabpanel" aria-labelledby="tab-job" hidden>
+  <div class="progressline"><div class="progress"><i id="bar"></i></div><span id="progressText"></span><button type="button" id="review">ตรวจความครบถ้วน</button></div>
+  <div class="pair"><button type="button" class="primary" id="fieldPack">กรอกแบบสำรวจ</button><button type="button" id="openCustomer">ข้อมูลลูกค้า</button></div>
+  <div class="fields">
+   <label class="field"><span>ชื่อโครงการ</span><input id="name" placeholder="ระบุชื่อภาษาอังกฤษ" autocomplete="off"></label>
+   <label class="field"><span>ชื่อภาษาไทย</span><input id="thai" placeholder="ระบุชื่อภาษาไทย" autocomplete="off"></label>
+   <label class="field"><span>วันที่สำรวจ</span><input type="date" id="date"></label>
+   <label class="field"><span>ประเภทงาน</span><select id="type"><option>New Installation</option><option>Additional Installation</option><option>Replacement</option><option>Relocation</option><option>Site Revisit</option><option>Technical Inspection</option></select></label>
+   <label class="field"><span>ผู้จัดทำ</span><input id="author" autocomplete="name"></label>
+  </div>
+  <h3>ออกเอกสาร</h3>
+  <div class="trio"><button type="button" data-act="printAfter">After Visit</button><button type="button" data-act="printApplication">Application Form</button><button type="button" data-act="pdf">Brief</button></div>
+ </section>
+
+ <section class="tabpanel" id="panel-doc" role="tabpanel" aria-labelledby="tab-doc" hidden>
+  <div class="segments" id="paperPick" role="group" aria-label="กระดาษของ Brief"><button type="button" data-paper="a4p">A4 แนวตั้ง</button><button type="button" data-paper="a4l">A4 แนวนอน</button><button type="button" data-paper="wide">16:9 เดิม</button></div>
+  <p class="guidance" id="paperNote"></p>
+  <div id="pageListHome"><div id="pageList"><div class="listhead"><b>หน้าเอกสาร</b><span id="briefCount"></span></div><div id="nav"></div><button type="button" id="addBriefPage">เพิ่มหน้า</button></div></div>
+  <h3>ข้อความในหน้านี้</h3>
+  <div class="fields">
+   <label class="field"><span>เลือกหัวข้อจากแม่แบบ</span><select id="titlePreset"></select></label>
+   <label class="field"><span>หัวข้อใหญ่</span><input id="pageTitle" maxlength="100" placeholder="หัวข้อเอกสาร"></label>
+   <label class="field full"><span>หัวข้อย่อย / รายละเอียด</span><input id="pageSubtitle" maxlength="140" placeholder="ระบุรายละเอียด"></label>
+   <label class="field full"><span>ข้อมูลและข้อสังเกตประจำหน้า</span><textarea id="notes" rows="3" placeholder="บันทึกเฉพาะข้อมูลยืนยันแล้ว"></textarea></label>
+  </div>
+  <p class="intake-error" id="noteWarn" role="status" hidden>ข้อความยาวเกินพื้นที่ ส่วนท้ายจะไม่แสดงใน PDF</p>
+  <p class="guidance" id="guidance"></p>
+  <button type="button" class="block" id="editFooter">แก้ไขท้ายกระดาษและสถานะเอกสาร</button>
+ </section>
+
+ <section class="tabpanel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+  <div id="slots" class="slots" aria-label="กรอบภาพในหน้านี้"></div>
+  <div class="segments" id="photoModes" role="group" aria-label="โหมดรูปภาพ"><button type="button" data-sub="adjust">เฟรมและภาพ</button><button type="button" data-sub="mark">องค์ประกอบ</button><button type="button" data-sub="caption">ชื่อและรายละเอียด</button></div>
+  <div id="sub-adjust">
+   <button type="button" class="block" data-layouts>เลือกหรือสร้างเลย์เอาต์</button>
+   <p class="guidance" id="frameInfo" hidden></p>
+   <div class="pair" id="drop"><button type="button" class="primary" id="pick">เลือกรูป</button><button type="button" id="camera">ถ่ายภาพ</button></div>
+   <input hidden type="file" accept="image/jpeg,image/png,image/webp" id="photoFile"><input hidden type="file" accept="image/*" capture="environment" id="cameraFile">
+   <div id="viewControls">
+    <div class="trio"><button type="button" id="fitContain">พอดีกรอบ</button><button type="button" id="fitCover">เต็มกรอบ</button><button type="button" id="resetView">รีเซ็ต</button></div>
+    <div class="control-row"><label for="zoom">ขยายภาพ</label><input type="range" id="zoom" min="0.5" max="6" step="0.05" value="1"><output id="zoomValue">100%</output></div>
+    <div class="control-row"><label for="offsetX">ซ้าย / ขวา</label><input type="range" id="offsetX" min="-100" max="100" step="1" value="0"><output id="xValue">0</output></div>
+    <div class="control-row"><label for="offsetY">ขึ้น / ลง</label><input type="range" id="offsetY" min="-100" max="100" step="1" value="0"><output id="yValue">0</output></div>
+    <div class="pair"><button type="button" id="freeImage" aria-pressed="true">ลาก / จีบซูมบนภาพ</button><button type="button" id="remove" class="danger">ลบภาพ</button></div>
+   </div>
+  </div>
+  <div id="sub-mark" hidden>
+   <div class="marktools" id="toolbar" role="group" aria-label="องค์ประกอบและเครื่องหมายบนภาพ"></div>
+   <div id="markPanel"></div>
+  </div>
+  <div id="sub-caption" hidden>
+   <p class="guidance">แตะหัวข้อ ชื่อภาพ คำบรรยาย หรือข้อมูลท้ายหน้าบนเอกสารเพื่อแก้ได้ทันที</p>
+   <label class="field"><span>ชื่อภาพ</span><input id="photoTitle" maxlength="90" placeholder="เช่น ตู้ MDB / จุด A"></label>
+   <label class="field"><span>คำอธิบายภาพ</span><input id="caption" maxlength="180" placeholder="ตำแหน่ง / หลักฐานจริง"></label>
+  </div>
+ </section>
+
+ <section class="tabpanel" id="panel-layer" role="tabpanel" aria-labelledby="tab-layer" hidden>
+  <div class="pair"><button type="button" class="primary" id="addFree">เพิ่มกรอบแนวนอน</button><button type="button" id="addFreePortrait">เพิ่มกรอบแนวตั้ง</button></div>
+  <h3>กรอบจากหน้าไปหลัง</h3>
+  <div id="layerList"></div>
+  <div class="pair"><button type="button" id="layerUp">ขึ้นด้านหน้า</button><button type="button" id="layerDown">ลงด้านหลัง</button></div>
+  <div class="control-row"><label for="opacity">ความทึบ</label><input type="range" id="opacity" min="10" max="100" value="100"><output id="opacityValue">100%</output></div>
+  <div id="frameControls" hidden>
+   <label class="check" id="frameLockRow"><input type="checkbox" id="frameLock"> <span>ล็อกขนาดกรอบ</span></label>
+   <div class="control-row"><label for="frameX">ตำแหน่ง X</label><input id="frameX" type="range" min="0" max="100"><output id="frameXVal"></output></div>
+   <div class="control-row"><label for="frameY">ตำแหน่ง Y</label><input id="frameY" type="range" min="0" max="100"><output id="frameYVal"></output></div>
+   <div class="control-row" id="frameWRow"><label for="frameW">ความกว้าง</label><input id="frameW" type="range" min="15" max="100"><output id="frameWVal"></output></div>
+   <div class="control-row" id="frameHRow"><label for="frameH">ความสูง</label><input id="frameH" type="range" min="20" max="100"><output id="frameHVal"></output></div>
+   <button type="button" class="block danger" id="deleteFrame">ลบกรอบอิสระ</button>
+  </div>
+  <h3>เลย์เอาต์ภาพ</h3>
+  <div class="layoutpicker" id="layouts"></div>
+  <button type="button" class="block" data-layouts>Create Layout</button>
+  <p id="hiddenFrames" class="guidance" hidden></p>
+ </section>
+
+ <section class="tabpanel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+  <h3>โครงการและไฟล์ร่าง</h3>
+  <div class="menu"><button type="button" id="draftShelf"><b>แฟ้มประวัติ</b><span>เปิดโครงการที่เก็บไว้</span></button><button type="button" id="new"><b>โครงการใหม่</b><span>เก็บร่างปัจจุบันก่อน</span></button><button type="button" id="open"><b>เปิดไฟล์ร่าง JSON</b><span>รองรับไฟล์จาก V20 และ V1</span></button><button type="button" id="backupDraft"><b>ดาวน์โหลดไฟล์ร่าง JSON</b><span>สำรองข้อมูลพร้อมรูป</span></button><button type="button" id="driveSync"><b>บันทึก / เปิดจาก Google Drive</b><span>ใช้ต่อข้ามเครื่องได้</span></button><button type="button" id="shareDraft"><b>แชร์ไฟล์ร่าง JSON</b><span>ส่งไป Drive / ไฟล์ / LINE</span></button></div>
+  <h3>ทางลัดบริการ</h3>
+  <div class="menu four"><a id="jubili" href="https://jubili.builk.com/" target="_blank" rel="noopener noreferrer"><b class="jubili-mark">JUBILI</b></a><a id="drive" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"><b>Google Drive</b></a><button type="button" id="geminiProfiles"><b>Gemini</b></button><button type="button" id="chatgptProfiles"><b>ChatGPT</b></button></div>
+  <p class="guidance">เป็นทางลัดเท่านั้น แอปส่งข้อมูลขึ้น Drive เฉพาะเมื่อกดบันทึกเอง</p>
+  <h3>แอป · V2 รุ่นทดสอบ</h3>
+  <div class="menu"><button type="button" id="share"><b>แชร์ลิงก์เว็บไซต์</b></button><a id="downloadHtml" download="EVC-Site-Review-Studio-V2.html" href="./index.html"><b>ดาวน์โหลด HTML</b><span>ใช้แบบออฟไลน์</span></a></div>
+  <label class="check"><input type="checkbox" id="shrinkPhotos"> <span>ย่อรูปที่ใหญ่กว่า 3200 px ก่อนเก็บ เพื่อให้มือถือไม่หน่วง</span></label>
+  <p class="guidance">ข้อมูลและรูปอยู่ในเบราว์เซอร์เครื่องนี้ สำรองไฟล์ JSON ไว้เสมอ</p>
+ </section>
+</div>
+</div>
+
+<input hidden type="file" accept=".json,application/json" id="draftFile">
+<dialog id="dlg" class="modal"><h2>ตรวจความครบถ้วน</h2><div id="reviewList"></div><p class="small">การตรวจเอกสารไม่ใช่การรับรองความปลอดภัยทางวิศวกรรม</p><div class="dialog-actions"><button type="button" id="close">ปิด</button><button type="button" class="primary" id="ready">ทำเครื่องหมายพร้อมส่งตรวจ</button></div></dialog>
+<dialog id="askDialog" class="modal" aria-labelledby="askTitle"><form method="dialog" id="askForm"><h2 id="askTitle"></h2><p id="askText"></p><div id="askFields"></div><p id="askError" class="intake-error" role="alert"></p><div class="dialog-actions"><button type="button" id="askCancel">ยกเลิก</button><button type="submit" id="askOk" class="primary">ตกลง</button></div></form></dialog>
+<dialog id="layoutDialog" class="modal" aria-labelledby="lyTitle"><h2 id="lyTitle"></h2>
+ <div id="lyPageFields" hidden><label class="field"><span>แม่แบบหัวข้อ</span><select id="lyKind"></select></label><label class="field"><span>ชื่อหน้า</span><input id="lyName" maxlength="100"></label></div>
+ <div class="segments" id="lyPaper" role="group" aria-label="กระดาษของ Brief"><button type="button" data-paper="a4p">A4 แนวตั้ง</button><button type="button" data-paper="a4l">A4 แนวนอน</button><button type="button" data-paper="wide">16:9 เดิม</button></div>
+ <h3>แม่แบบมาตรฐาน</h3><div class="layoutpicker" id="lyStandard"></div>
+ <p class="guidance" id="lyNeedA4">Create Layout ใช้ได้กับ A4 เลือกแนวกระดาษด้านบนก่อน</p>
+ <div id="lyCustom"><button type="button" class="block" id="lyCreate" aria-pressed="false">Create Layout · กำหนดจำนวนกรอบเอง</button>
+  <div id="lyForm" hidden>
+   <div class="stepper" data-count="across"><span>กรอบแนวนอน</span><button type="button" data-step="-1" aria-label="ลดกรอบแนวนอน">−</button><output id="lyAcross"></output><button type="button" data-step="1" aria-label="เพิ่มกรอบแนวนอน">+</button></div>
+   <div class="stepper" data-count="down"><span>กรอบแนวตั้ง</span><button type="button" data-step="-1" aria-label="ลดกรอบแนวตั้ง">−</button><output id="lyDown"></output><button type="button" data-step="1" aria-label="เพิ่มกรอบแนวตั้ง">+</button></div>
+   <div class="pair"><label class="field"><span>สัดส่วนแนวนอน</span><select id="lyWide"><option>16:9</option><option>4:3</option><option>1:1</option></select></label><label class="field"><span>สัดส่วนแนวตั้ง</span><select id="lyTall"><option>9:16</option><option>3:4</option></select></label></div>
+   <div class="pair"><label class="field"><span>ลำดับกรอบ</span><select id="lyOrder"><option value="across">แนวนอนก่อน</option><option value="down">แนวตั้งก่อน</option><option value="mix">สลับกัน</option></select></label><label class="field"><span>ขนาดกรอบ</span><select id="lySize"><option value="both">พอดีทั้งสองแนว</option><option value="this">ใหญ่สุดในแนวนี้</option></select></label></div>
+  </div></div>
+ <div id="lyPreview"></div><p class="small" id="lyNote" role="status"></p><p class="intake-error" id="lyError" role="alert"></p>
+ <div class="dialog-actions"><button type="button" id="lyClose">ปิด</button><button type="button" id="lyHere">ใช้กับหน้านี้</button><button type="button" class="primary" id="lyNew"></button></div></dialog>
+<dialog id="pdfDialog" class="modal" aria-labelledby="pdfTitle"><h2 id="pdfTitle">ส่งออก PDF</h2><div id="pdfWarn"></div><div id="pdfPages" class="survey-checkboxes"></div>
+ <details id="pdfPreviewBox" class="intake-evidence"><summary>ดูตัวอย่างเอกสาร</summary><div id="pdfPreview"></div></details>
+ <div class="stack"><button type="button" class="primary" id="pdfMake">สร้างไฟล์ PDF</button><button type="button" id="pdfPrint">พิมพ์ / บันทึกผ่านระบบ</button></div>
+ <p class="small" id="pdfNote"></p><p id="pdfState" role="status"></p>
+ <div class="pair" id="pdfReady" hidden><button type="button" class="primary" id="pdfShare">แชร์ไฟล์</button><button type="button" id="pdfDownload">ดาวน์โหลด</button><button type="button" id="pdfDrive" data-drive>เก็บลง Drive</button></div>
+ <div class="dialog-actions"><button type="button" id="pdfClose">ปิด</button></div></dialog>
+<dialog id="driveDialog" class="modal" aria-labelledby="driveTitle"><h2 id="driveTitle">Google Drive</h2>
+ <div id="driveReady"><p class="small">เก็บในโฟลเดอร์ EVC Site Review ของบัญชี Google ที่เลือก ส่งเฉพาะเมื่อกดปุ่ม</p><div class="pair"><button type="button" class="primary" id="driveSave" data-drive>บันทึกร่างลง Drive</button><button type="button" id="driveLoad" data-drive>เปิดร่างจาก Drive</button></div></div>
+ <div id="driveSetup"><p id="driveWhy"></p><button type="button" class="primary block" id="driveShare">แชร์ไฟล์ร่าง แล้วเลือก Drive</button><div id="driveIdForm"><label class="field"><span>Google Client ID</span><input id="driveId" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="120" placeholder="xxxx.apps.googleusercontent.com"></label><p class="small">Authorized JavaScript origin: <b id="driveOrigin"></b></p><button type="button" class="block" id="driveIdSave">เปิดใช้งาน Drive</button></div></div>
+ <p id="driveStatus" role="status"></p><div class="local-draft-list" id="driveList"></div><div class="dialog-actions"><button type="button" id="driveClose">ปิด</button></div></dialog>
+<dialog id="viewer" aria-label="ดูเต็มจอ"><div id="viewerBox"><div id="viewerSlide"></div><div id="viewerBar"><button type="button" id="viewerPrev" aria-label="หน้าก่อนหน้า"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="viewerNo"></span><button type="button" id="viewerNext" aria-label="หน้าถัดไป"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" id="viewerClose">ปิด</button></div></div></dialog>
+<dialog id="footerDialog" class="modal"><h2>ตั้งค่าท้ายกระดาษ</h2><p class="small">ใช้กับทุกหน้า รวมถึงไฟล์ PDF</p><div class="footer-fields">
+<label class="field full"><span>ข้อความกรอบสีแดง</span><select id="noticePreset"><option value="ร่างภายใน ไม่ใช่แบบติดตั้ง">ร่างภายใน ไม่ใช่แบบติดตั้ง</option><option value="เอกสารสำรวจหน้างาน">เอกสารสำรวจหน้างาน</option><option value="สำหรับตรวจสอบโดยวิศวกร">สำหรับตรวจสอบโดยวิศวกร</option><option value="เอกสารสำหรับนำเสนอ">เอกสารสำหรับนำเสนอ</option><option value="__custom">กำหนดข้อความเอง</option><option value="__hidden">ไม่แสดง</option></select></label>
+<label class="field full" id="noticeCustomField" hidden><span>ข้อความที่ต้องการแสดง</span><input id="noticeCustom" maxlength="100" placeholder="พิมพ์ข้อความ"></label>
+<label class="field"><span>วันที่</span><input id="footerDate" type="date"></label><label class="field"><span>รูปแบบวันที่</span><select id="footerDateStyle"><option value="iso">YYYY-MM-DD</option><option value="thai">วัน เดือน ปี (พ.ศ.)</option><option value="short">DD/MM/YYYY (พ.ศ.)</option></select></label>
+<label class="field full"><span>ผู้จัดทำ</span><input id="footerAuthor" maxlength="100" placeholder="ชื่อผู้จัดทำ"></label>
+<label class="field full"><span>สถานะที่แสดงในท้ายกระดาษ</span><select id="footerStatus"><option value="__auto">ตามสถานะในระบบ</option><option value="DRAFT">DRAFT</option><option value="ร่าง">ร่าง</option><option value="รอข้อมูล">รอข้อมูล</option><option value="FOR ENGINEERING REVIEW">FOR ENGINEERING REVIEW</option><option value="พร้อมส่งตรวจวิศวกร">พร้อมส่งตรวจวิศวกร</option><option value="REVISED">REVISED</option><option value="__custom">กำหนดสถานะเอง</option><option value="__hidden">ไม่แสดงสถานะ</option></select></label>
+<label class="field full" id="statusCustomField" hidden><span>สถานะที่ต้องการแสดง</span><input id="statusCustom" maxlength="100" placeholder="ระบุข้อความสถานะ"></label>
+<label class="field full"><span>ข้อความกลางท้ายกระดาษ</span><select id="footerMetaMode"><option value="auto">วันที่ / ผู้จัดทำ / สถานะ</option><option value="custom">กำหนดข้อความเอง</option><option value="hidden">ไม่แสดง</option></select></label>
+<div class="full foot-checks" id="footerChecks"><label><input type="checkbox" id="showFooterDate"> วันที่</label><label><input type="checkbox" id="showFooterAuthor"> ผู้จัดทำ</label><label><input type="checkbox" id="showFooterStatus"> สถานะ</label></div>
+<label class="field full" id="metaCustomField" hidden><span>ข้อความกลางที่ต้องการแสดง</span><input id="metaCustom" maxlength="140" placeholder="พิมพ์ข้อความ"></label></div>
+<div class="footer-preview"><span class="notice" id="noticePreview"></span><span class="meta" id="metaPreview"></span></div><p class="small">สถานะที่กรอกเองเป็นข้อความบนเอกสาร ไม่ใช่การรับรองหรืออนุมัติทางวิศวกรรม</p><div class="footer-dialog-actions"><button id="resetFooter" type="button">ค่าเริ่มต้น</button><button id="cancelFooter" type="button">ยกเลิก</button><button id="saveFooter" type="button" class="primary">บันทึก</button></div></dialog>
+<dialog id="intakeDialog" class="intake-panel" aria-labelledby="intakeTitle">
+ <div class="intake-head"><div class="intake-top"><h2 id="intakeTitle">ข้อมูลโครงการ</h2><button type="button" id="closeIntake">เสร็จ</button></div>
+ <div class="jump" id="intakeJump" aria-label="ไปยังหมวด"><button type="button" data-jump="intakeProject">โครงการ</button><button type="button" data-jump="intakeJuristic">นิติบุคคล</button><button type="button" data-jump="intakeBuilding">อาคาร</button><button type="button" data-jump="intakeParking">ที่จอดรถ</button><button type="button" data-jump="intakeEV">รถ EV</button><button type="button" data-jump="intakeStation">สถานีเดิม</button><button type="button" data-jump="surveyResults">ผลสำรวจ</button><button type="button" data-jump="documentTools">เอกสาร</button></div></div>
+ <p class="small">กรอกครั้งเดียว ใช้กับ After Visit, Application Form และ Brief</p>
+ <div class="project-menu-head" aria-label="มุมมองข้อมูลโครงการ"><button type="button" id="surveyAll" aria-pressed="true">ข้อมูลหน้างาน / 3 เอกสาร</button><button type="button" id="customer" aria-pressed="false">ข้อมูลลูกค้า</button></div>
+ <details class="intake-fold" open><summary>ข้อมูลโครงการ</summary><div class="intake-grid" id="intakeProject"></div></details>
+ <details class="intake-fold" open><summary>ข้อมูลนิติ</summary><div class="intake-grid" id="intakeJuristic"></div>
+ <details class="intake-evidence"><summary>รูปข้อมูลติดต่อ · นามบัตร / LINE QR</summary><p class="small">แนบเฉพาะที่จำเป็น รูปจะเก็บในร่าง ไม่อ่านข้อมูลอัตโนมัติ</p>
+ <div class="intake-grid"><label>นามบัตรนิติบุคคล<input id="cardEvidence" type="file" accept="image/*"><img id="cardPreview" hidden alt="นามบัตรที่แนบ"><button type="button" id="removeCard" hidden>เอารูปออก</button></label><label>รูปเบอร์โทร / ข้อมูลนิติ<input id="phoneEvidence" type="file" accept="image/*"><img id="phonePreview" hidden alt="ภาพข้อมูลติดต่อที่แนบ"><button type="button" id="removePhone" hidden>เอารูปออก</button></label><label>LINE QR Code<input id="lineEvidence" type="file" accept="image/*"><img id="linePreview" hidden alt="LINE QR Code ที่แนบ"><button type="button" id="removeLine" hidden>เอารูปออก</button></label></div>
+ <p><label><input type="checkbox" id="includeEvidence"> แนบภาพติดต่อใน After Visit สำหรับใช้ภายใน</label></p></details></details>
+ <details class="intake-fold" open><summary>ข้อมูลคอนโด</summary>
+ <h3>02 · อาคารและห้องพัก</h3><div class="intake-grid" id="intakeBuilding"></div>
+ <h3>03 · สำรวจพื้นที่จอดรถ</h3><div class="intake-grid" id="intakeParking"></div>
+ <h3>04 · รถยนต์ไฟฟ้าในโครงการ</h3><div class="intake-grid" id="intakeEV"></div>
+ <h3>05 · สถานีชาร์จเดิม</h3><div class="intake-grid" id="intakeStation"></div></details>
+ <section id="surveyResults"><h3>06 · ผลสำรวจและงานติดตาม</h3><div class="intake-grid" id="intakeResult"></div></section>
+  <div class="intake-toolbar"><button id="savePackJSON">ส่งออกไฟล์ร่าง JSON</button><button id="sharePackJSON">แชร์ JSON ไป Drive / Files</button></div>
+ <div id="intakeChecks" class="field-summary" role="status" aria-live="polite"></div><details class="intake-evidence"><summary>สำรองร่างร่วมกันผ่าน Google Drive</summary><p class="small">เก็บไฟล์ JSON สำรองในโฟลเดอร์ที่บริษัทอนุญาต ผู้ใช้แต่ละคนต้องแชร์ไฟล์ผ่านเมนูของมือถือเอง หรือดาวน์โหลดแล้วอัปโหลด Drive ยังไม่ซิงก์อัตโนมัติและไม่มีการส่งข้อมูลขึ้นคลาวด์เบื้องหลัง</p><button type="button" id="shareCurrentDrive">แชร์ร่าง JSON</button></details>
+ <section id="documentTools"><h3>07 · ร่าง After Visit ด้วยตนเอง</h3>
+ <p class="small">คัดลอกเฉพาะข้อความที่เลือกไปวางใน ChatGPT เอง ไม่ส่งข้อมูล รูป หรือคำสั่งอัตโนมัติ</p>
+ <div class="intake-toolbar"><button id="copyVisit">คัดลอกข้อความสำหรับ After Visit</button><button id="copyJubili" type="button">คัดลอกบันทึก Jubili</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">เปิด ChatGPT</a></div>
+ <div id="copyFallback" hidden><label for="visitPrompt">คัดลอกข้อความนี้ด้วยตนเอง</label><textarea rows="7" id="visitPrompt" readonly style="width:100%"></textarea></div>
+ <div class="intake-grid"><label class="wide">ข้อความสรุปใต้หัวข้อ After Customer Visit (เว้นว่างไว้ แอปจะสรุปจากคำตอบให้)<textarea id="manualVisit" rows="6" maxlength="15000" placeholder="วางคำตอบที่ตรวจทานแล้ว หรือเขียนเอง"></textarea></label></div><button type="button" class="block" id="draftVisit">ดึงคำตอบมาสรุปให้ แล้วแก้ต่อ</button>
+ <h3>08 · ออกเอกสาร</h3><div class="intake-toolbar"><button id="printAfter">After Visit</button><button id="printApplication">Application Form</button><button class="primary" id="printBrief">Brief</button></div>
+ <p class="small">เลือกเอกสาร แล้วเลือกสร้างไฟล์ PDF เพื่อแชร์ หรือพิมพ์ผ่านระบบ ไม่มีการอัปโหลดอัตโนมัติ</p></section>
+ <div class="intake-foot"><button type="button" id="validatePack">ตรวจความครบถ้วน</button><button type="button" class="primary" id="saveLocalPack">เก็บในแฟ้มร่าง</button></div>
+</dialog>
+<dialog id="shelfDialog" class="intake-panel" aria-labelledby="shelfTitle"><div class="intake-head"><div class="intake-top"><h2 id="shelfTitle">แฟ้มประวัติ</h2><button type="button" id="closeShelf">ปิด</button></div></div><p class="small">แตะชื่อโครงการเพื่อเปิดแก้ ร่างไม่ซิงก์ข้ามเครื่อง</p><button type="button" class="block" id="fromV1">คัดลอกร่างจาก V1 มาที่นี่</button><div class="local-draft-list" id="draftRows"></div><div class="intake-foot"><button type="button" data-act="open">เปิดไฟล์ JSON</button><button type="button" class="primary" id="archiveCurrent">เก็บโครงการปัจจุบัน</button></div></dialog>
+<dialog id="aiProfileDialog" class="intake-panel" aria-labelledby="aiProfileTitle"><div class="intake-top"><h2 id="aiProfileTitle"></h2><button type="button" id="aiProfileClose">ปิด</button></div>
+ <p class="small">โปรไฟล์ ลิงก์ และพรอมป์ต์อยู่ในเบราว์เซอร์เครื่องนี้ ไม่ซิงก์ ไม่รวมในไฟล์ร่าง และไม่มีการส่งข้อมูลให้ AI อัตโนมัติ การเปิดแชตอาจต้องลงชื่อเข้าใช้ในบริการนั้น</p>
+ <label class="profile-picker">แชตที่บันทึกไว้<select id="aiProfilePick"><option value="">ยังไม่ได้เลือก</option></select></label>
+ <div class="profile-actions"><a class="btn" id="aiProfileOpen" target="_blank" rel="noopener noreferrer">เปิดลิงก์แชต</a><button type="button" id="aiProfileCopy">คัดลอกพรอมป์ต์</button><button type="button" id="aiProfileAdd">เพิ่มแชต</button><button type="button" id="aiProfileEdit">แก้ไข</button><button type="button" id="aiProfileRemove">ลบ</button><a class="btn" id="aiProfileHome" target="_blank" rel="noopener noreferrer">เปิดหน้าแรก</a></div>
+ <form class="profile-form" id="aiProfileForm" hidden><label>ชื่อแชต / ชื่อผู้ติดต่อ<input id="aiProfileName" maxlength="100" required></label><label>ลิงก์แชตโดยตรง (HTTPS)<input id="aiProfileUrl" type="url" maxlength="1200" required></label><label>พรอมป์ต์ (ไม่บังคับ)<textarea id="aiProfilePrompt" rows="4" maxlength="10000"></textarea></label><div class="profile-actions"><button class="primary" type="submit">บันทึกโปรไฟล์</button><button type="button" id="aiProfileCancel">ยกเลิก</button></div></form>
+ <label id="aiProfileFallback" hidden>คัดลอกพรอมป์ต์ด้วยตนเอง<textarea id="aiProfileCopyText" rows="4" readonly></textarea></label><p id="aiProfileFeedback" class="small" role="status"></p>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="printArea"></div>
+<div id="exportArea" aria-hidden="true"></div>
+<script src="js/model.js"></script>
+<script src="js/host.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/document.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/layouts.js"></script>
+<script src="js/intake.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/export.js"></script>
+<script src="config.js"></script>
+<script src="js/drive.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
