@@ -55,7 +55,7 @@
  <section class="tabpanel" id="panel-doc" role="tabpanel" aria-labelledby="tab-doc" hidden>
   <div class="segments" id="paperPick" role="group" aria-label="กระดาษของ Brief"><button type="button" data-paper="a4p">A4 แนวตั้ง</button><button type="button" data-paper="a4l">A4 แนวนอน</button><button type="button" data-paper="wide">16:9 เดิม</button></div>
   <p class="guidance" id="paperNote"></p>
-  <div id="pageListHome"><div id="pageList"><div class="listhead"><b>หน้าเอกสาร</b><span id="briefCount"></span></div><div id="nav"></div><button type="button" id="addBriefPage">เพิ่มหน้า</button></div></div>
+  <div id="pageListHome"><div id="pageList"><div class="listhead"><b>หน้าเอกสาร</b><span id="briefCount"></span></div><div id="nav"></div><button type="button" id="addBriefPage">เพิ่มหน้า</button><button type="button" id="addScene">สร้างภาพจำลองพื้นที่</button></div></div>
   <h3>ข้อความในหน้านี้</h3>
   <div class="fields">
    <label class="field"><span>เลือกหัวข้อจากแม่แบบ</span><select id="titlePreset"></select></label>
@@ -70,7 +70,7 @@
 
  <section class="tabpanel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
   <div id="slots" class="slots" aria-label="กรอบภาพในหน้านี้"></div>
-  <div class="segments" id="photoModes" role="group" aria-label="โหมดรูปภาพ"><button type="button" data-sub="adjust">เฟรมและภาพ</button><button type="button" data-sub="mark">องค์ประกอบ</button><button type="button" data-sub="caption">ชื่อและรายละเอียด</button></div>
+  <div class="segments" id="photoModes" role="group" aria-label="โหมดรูปภาพ"><button type="button" data-sub="adjust">เฟรมและภาพ</button><button type="button" data-sub="mark">องค์ประกอบ</button><button type="button" data-sub="object">ภาพจำลอง</button><button type="button" data-sub="caption">ชื่อและรายละเอียด</button></div>
   <div id="sub-adjust">
    <button type="button" class="block" data-layouts>เลือกหรือสร้างเลย์เอาต์</button>
    <p class="guidance" id="frameInfo" hidden></p>
@@ -88,10 +88,36 @@
    <div class="marktools" id="toolbar" role="group" aria-label="องค์ประกอบและเครื่องหมายบนภาพ"></div>
    <div id="markPanel"></div>
   </div>
+  <div id="sub-object" hidden>
+   <div id="objStart"><p>สร้างหน้าใหม่ที่มีภาพพื้นที่ใหญ่ภาพเดียว แล้ววางเครื่องชาร์จหรือป้ายลงบนภาพ</p><div class="stack"><button type="button" class="primary" id="sceneFrom">สร้างจากภาพในกรอบนี้</button><button type="button" id="sceneNew">เริ่มหน้าใหม่ แล้วเลือกภาพเอง</button></div></div>
+   <div id="objEdit" hidden>
+    <div id="sceneNeed"><p>เริ่มจากใส่ภาพพื้นที่ติดตั้ง</p><div class="pair"><button type="button" class="primary" id="scenePhoto">เลือกรูป</button><button type="button" id="sceneCamera">ถ่ายภาพ</button></div></div>
+    <div id="objReady">
+     <div id="objTools" hidden><b id="objName"></b>
+      <div class="control-row"><label for="objSize">ขนาด</label><input type="range" id="objSize" min="0" max="570" step="1"><output id="objSizeVal"></output></div>
+      <div class="control-row"><label for="objTurn">หมุน</label><input type="range" id="objTurn" min="-180" max="180" step="1"><output id="objTurnVal"></output></div>
+      <div class="control-row"><label for="objOpacity">ความทึบ</label><input type="range" id="objOpacity" min="10" max="100" step="1"><output id="objOpacityVal"></output></div>
+      <div class="objacts"><button type="button" data-obj-act="crop" aria-pressed="false">ตัดขอบ</button><button type="button" data-obj-act="flip">กลับด้าน</button><button type="button" data-obj-act="copy">ทำสำเนา</button><button type="button" data-obj-act="front">ขึ้นหน้า</button><button type="button" data-obj-act="back">ลงหลัง</button><button type="button" class="danger" data-obj-act="remove">ลบ</button></div>
+      <div id="objCrops" hidden>
+       <div class="control-row"><label for="objCrop_t">ตัดบน</label><input type="range" id="objCrop_t" min="0" max="95" step="0.5"><output id="objCrop_tVal"></output></div>
+       <div class="control-row"><label for="objCrop_b">ตัดล่าง</label><input type="range" id="objCrop_b" min="0" max="95" step="0.5"><output id="objCrop_bVal"></output></div>
+       <div class="control-row"><label for="objCrop_l">ตัดซ้าย</label><input type="range" id="objCrop_l" min="0" max="95" step="0.5"><output id="objCrop_lVal"></output></div>
+       <div class="control-row"><label for="objCrop_r">ตัดขวา</label><input type="range" id="objCrop_r" min="0" max="95" step="0.5"><output id="objCrop_rVal"></output></div>
+       <button type="button" class="block" data-obj-act="uncrop">คืนภาพเต็ม</button></div>
+     </div>
+     <h3>แตะเพื่อวางลงบนภาพ</h3><div id="objLibrary"></div>
+     <button type="button" class="block" id="objUpload">เพิ่มภาพ PNG พื้นหลังโปร่งใส</button><input hidden type="file" accept="image/png,image/webp" multiple id="objFile">
+     <h3>วัตถุในภาพ</h3><div id="objList"></div>
+     <button type="button" class="block" id="sceneDetails">ใส่ตำแหน่งและรายละเอียดพื้นที่</button>
+    </div></div>
+  </div>
   <div id="sub-caption" hidden>
    <p class="guidance">แตะหัวข้อ ชื่อภาพ คำบรรยาย หรือข้อมูลท้ายหน้าบนเอกสารเพื่อแก้ได้ทันที</p>
+   <div id="sceneFields" hidden><label class="field"><span>ตำแหน่งติดตั้ง / ที่อยู่</span><input id="scenePlace" maxlength="140" placeholder="เช่น ชั้น B1 ช่องจอด 12–13 ใกล้ห้อง MDB"></label><label class="field"><span>รายละเอียดพื้นที่ติดตั้ง</span><textarea id="sceneDetail" rows="3" maxlength="500" placeholder="ลักษณะพื้นที่ จำนวนเครื่อง สิ่งที่ต้องเตรียม"></textarea></label><label class="field"><span>ข้อความใต้ภาพ (ไม่บังคับ)</span><textarea id="sceneNotes" rows="2"></textarea></label></div>
+   <div id="photoCaptions">
    <label class="field"><span>ชื่อภาพ</span><input id="photoTitle" maxlength="90" placeholder="เช่น ตู้ MDB / จุด A"></label>
    <label class="field"><span>คำอธิบายภาพ</span><input id="caption" maxlength="180" placeholder="ตำแหน่ง / หลักฐานจริง"></label>
+   </div>
   </div>
  </section>
 
@@ -129,6 +155,7 @@
 </div>
 </div>
 
+<div hidden><img data-object="wall" alt="" src="assets/objects/wall.webp"><img data-object="wallside" alt="" src="assets/objects/wallside.webp"><img data-object="post" alt="" src="assets/objects/post.webp"><img data-object="sign" alt="" src="assets/objects/sign.webp"><img data-object="set" alt="" src="assets/objects/set.webp"></div>
 <input hidden type="file" accept=".json,application/json" id="draftFile">
 <dialog id="dlg" class="modal"><h2>ตรวจความครบถ้วน</h2><div id="reviewList"></div><p class="small">การตรวจเอกสารไม่ใช่การรับรองความปลอดภัยทางวิศวกรรม</p><div class="dialog-actions"><button type="button" id="close">ปิด</button><button type="button" class="primary" id="ready">ทำเครื่องหมายพร้อมส่งตรวจ</button></div></dialog>
 <dialog id="askDialog" class="modal" aria-labelledby="askTitle"><form method="dialog" id="askForm"><h2 id="askTitle"></h2><p id="askText"></p><div id="askFields"></div><p id="askError" class="intake-error" role="alert"></p><div class="dialog-actions"><button type="button" id="askCancel">ยกเลิก</button><button type="submit" id="askOk" class="primary">ตกลง</button></div></form></dialog>
@@ -210,9 +237,11 @@
 <script src="js/host.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/paper.js"></script>
+<script src="js/objects.js"></script>
 <script src="js/document.js"></script>
 <script src="js/editor.js"></script>
 <script src="js/layouts.js"></script>
+<script src="js/scene.js"></script>
 <script src="js/intake.js"></script>
 <script src="js/forms.js"></script>
 <script src="js/export.js"></script>

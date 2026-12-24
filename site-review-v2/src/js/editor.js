@@ -21,14 +21,15 @@ function render(){clearTimeout(typingTimer);syncDriveLink();const selected=allow
 function renderStage(){
  const mode=stageMode();stageEl.className=mode==='pan'?'pan':mode==='frame'?'frame':mode==='select'||mode==='inspect'?'':'draw';
  stageEl.innerHTML=slide(idx,true,part);hydratePhotos(stageEl);layoutStage();drawHelpers();const note=stageEl.querySelector('.note');$('noteWarn').hidden=note.scrollHeight<=note.clientHeight+2;
- $('toolHint').textContent=mode==='pan'?'ลากหรือจีบซูมบนภาพ':mode==='frame'?(isA4()&&currentPhoto().lock!==false?'ลากเพื่อย้าย ขนาดล็อกอยู่':'ลากเพื่อย้าย จับมุมแดงเพื่อปรับขนาด'):tab==='photo'&&sub==='caption'?'แตะข้อความบนหน้าเพื่อแก้':mode==='select'?(currentPhoto().src?'':'แตะกรอบเพื่อเลือกรูป'):tab==='photo'&&sub==='mark'?(!currentPhoto().src?'เพิ่มรูปก่อนวางเครื่องหมาย':start?'แตะจุดสิ้นสุด':isShape(tool==='markmove'?currentPhoto().marks[selectedMark]:null)?'ลากเพื่อย้าย ลากจุดกลมเพื่อปรับ':toolHints[tool]||'แตะบนภาพเพื่อวาง '+tool):''}
+ $('toolHint').textContent=mode==='pan'?'ลากหรือจีบซูมบนภาพ':mode==='frame'?(isA4()&&currentPhoto().lock!==false?'ลากเพื่อย้าย ขนาดล็อกอยู่':'ลากเพื่อย้าย จับมุมแดงเพื่อปรับขนาด'):tab==='photo'&&sub==='caption'?'แตะข้อความบนหน้าเพื่อแก้':sceneMode()?(currentPhoto().src?'แตะวัตถุเพื่อเลือก ลากเพื่อย้าย':'แตะกรอบเพื่อเลือกรูป'):mode==='select'?(currentPhoto().src?'':'แตะกรอบเพื่อเลือกรูป'):tab==='photo'&&sub==='mark'?(!currentPhoto().src?'เพิ่มรูปก่อนวางเครื่องหมาย':start?'แตะจุดสิ้นสุด':isShape(tool==='markmove'?currentPhoto().marks[selectedMark]:null)?'ลากเพื่อย้าย ลากจุดกลมเพื่อปรับ':toolHints[tool]||'แตะบนภาพเพื่อวาง '+tool):''}
 function drawHelpers(){ // screen-only: line start point and selection ring
  const svg=stageEl.querySelector('.photo.selected svg.overlay');if(!svg||tab!=='photo'||sub!=='mark')return;const ph=currentPhoto(),b=markBox(photoRatio(ph)||1),ring=(x,y,r)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const [k,v] of Object.entries({cx:x*b.k,cy:y/b.k,r,fill:'none',stroke:'#17181b','stroke-width':.5,'stroke-dasharray':'1 .6'}))c.setAttribute(k,v);svg.append(c)};
  if(start)ring(start.x,start.y,1.8);const m=tool==='markmove'?ph.marks[selectedMark]:null;if(isShape(m)){for(const [kx,ky] of shapeHandles(m)){ring(m[kx],m[ky],1.7);const c=svg.lastChild;c.setAttribute('fill','#fff');c.removeAttribute('stroke-dasharray')}}else if(m){if(m.kind==='line'){ring(m.x,m.y,2);ring(m.x2,m.y2,2)}else ring(m.x,m.y,(markSizes[m.size]||4)+1)}}
 // Area to enlarge: the visible part of the photo while marking, otherwise the whole frame.
-function focusRect(){const f=stageEl.querySelector('[data-frame="'+slot+'"]'),r=f?.getBoundingClientRect(),l=tab==='photo'&&sub==='mark'?f?.querySelector('.photo-layer')?.getBoundingClientRect():null,c=f?.querySelector('.photo')?.getBoundingClientRect();if(!l||!c)return r;const left=Math.max(l.left,c.left),top=Math.max(l.top,c.top),w=Math.min(l.right,c.right)-left,h=Math.min(l.bottom,c.bottom)-top;return w>4&&h>4?{left,top,width:w,height:h}:r}
+function focusRect(){const f=stageEl.querySelector('[data-frame="'+slot+'"]'),r=f?.getBoundingClientRect(),l=tab==='photo'&&(sub==='mark'||sub==='object')?f?.querySelector('.photo-layer')?.getBoundingClientRect():null,c=f?.querySelector('.photo')?.getBoundingClientRect();if(!l||!c)return r;const left=Math.max(l.left,c.left),top=Math.max(l.top,c.top),w=Math.min(l.right,c.right)-left,h=Math.min(l.bottom,c.bottom)-top;return w>4&&h>4?{left,top,width:w,height:h}:r}
 function layoutStage(){const s=stageEl.querySelector('.slide');if(!s)return;const W=stageEl.clientWidth,H=stageEl.clientHeight;if(!W||!H)return;const ratio=paperOf().w/paperOf().h,base=Math.min(W,H*ratio);let w=base,x=(W-w)/2,y=(H-w/ratio)/2;s.style.width=w+'px';s.style.left=x+'px';s.style.top=y+'px';
- if(focusing){const r=focusRect();if(r?.width){const k=clamp(Math.min(W*.97/r.width,H*.97/r.height),1,12);w=base*k;s.style.width=w+'px';const r2=focusRect(),o2=s.getBoundingClientRect();x=W/2-(r2.left-o2.left+r2.width/2);y=H/2-(r2.top-o2.top+r2.height/2);s.style.left=x+'px';s.style.top=y+'px'}}}
+ if(focusing){const r=focusRect();if(r?.width){const k=clamp(Math.min(W*.97/r.width,H*.97/r.height),1,12);w=base*k;s.style.width=w+'px';const r2=focusRect(),o2=s.getBoundingClientRect();x=W/2-(r2.left-o2.left+r2.width/2);y=H/2-(r2.top-o2.top+r2.height/2);s.style.left=x+'px';s.style.top=y+'px'}}
+ drawObjectBox()}
 function setFocusing(on){focusing=on;document.body.classList.toggle('focusing',on);$('focusFrame').setAttribute('aria-pressed',String(on));$('focusFrame').querySelector('span').textContent=on?'ดูทั้งหน้า':'ขยายกรอบ';layoutStage()}
 new ResizeObserver(()=>layoutStage()).observe(stageEl);
 
@@ -41,11 +42,11 @@ function renderPanel(selected){
  $('slots').innerHTML=activeSlots(q).map(j=>'<button type="button" data-s="'+j+'" class="'+(j===slot?'on ':'')+(q.photos[j].src?'has':'')+'">'+esc(q.photos[j].title||frameLabel(idx,j))+'</button>').join('');
  setValue('caption',ph.caption);setValue('photoTitle',ph.title);setValue('notes',q.notes);setValue('pageTitle',q.title);setValue('pageSubtitle',q.subtitle);$('titlePreset').value=headings.includes(q.title)?q.title:'';
  $('guidance').textContent=pageDef(idx)[3]+(briefCheck[typeIdx(idx)]?' · '+briefCheck[typeIdx(idx)]:'');
- for(const b of $('photoModes').children)b.setAttribute('aria-pressed',String(b.dataset.sub===sub));for(const k of ['adjust','mark','caption'])$('sub-'+k).hidden=k!==sub;
+ for(const b of $('photoModes').children)b.setAttribute('aria-pressed',String(b.dataset.sub===sub));for(const k of ['adjust','mark','object','caption'])$('sub-'+k).hidden=k!==sub;
  $('pick').textContent=ph.src?'เปลี่ยนรูป':'เลือกรูป';$('pick').classList.toggle('primary',!ph.src);$('viewControls').hidden=!ph.src;
  $('layouts').innerHTML=Object.entries(layouts).map(([id,x])=>'<button type="button" class="layoutbtn '+(id===q.layout?'active':'')+'" data-layout="'+id+'"><span class="layout-icon '+id+'">'+'<i></i>'.repeat(x[1])+'</span>'+x[0]+'</button>').join('');
  const hidden=hiddenSlots(q).filter(j=>q.photos[j].src).length;$('hiddenFrames').hidden=!hidden;$('hiddenFrames').textContent=hidden?'มี '+hidden+' ภาพที่ซ่อนอยู่ เลือกเลย์เอาต์ที่มีกรอบมากขึ้นเพื่อเรียกคืน':'';
- renderMarks();syncControls();syncLayers();renderExtras(sheets)}
+ renderMarks();syncControls();syncLayers();renderExtras(sheets);renderScene()}
 
 let pagesTimer=0;
 function renderPagesSoon(){clearTimeout(pagesTimer);pagesTimer=setTimeout(renderPages,document.querySelector('#nav .pg')?220:0)}
@@ -206,7 +207,7 @@ function endGesture(e){if(!touches.has(e.pointerId))return;touches.delete(e.poin
 for(const t of ['pointerup','pointercancel','lostpointercapture'])stageEl.addEventListener(t,endGesture);
 stageEl.addEventListener('click',e=>{if(!lastDown||Date.now()<suppressClick)return;const {j,edit}=lastDown;lastDown=null;
  if(edit==='footer'){openFooter();return}if(edit){openInline(edit,j);return}
- if(j<0||tab!=='photo')return;if(sub==='adjust'&&!currentPhoto().src)$('photoFile').click();else if(sub==='mark')placeMark(e)});
+ if(j<0||tab!=='photo')return;if((sub==='adjust'||sceneMode())&&!currentPhoto().src)$('photoFile').click();else if(sub==='mark')placeMark(e)});
 stageEl.addEventListener('keydown',e=>{if(e.target.closest('[data-footer-edit]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFooter()}});
 let wheelTimer=0;
 stageEl.addEventListener('wheel',e=>{if(stageMode()!=='pan'||!e.target.closest('.photo.selected'))return;e.preventDefault();const v=view(currentPhoto());updateView({...v,zoom:clamp(v.zoom*Math.exp(-e.deltaY*.002),.5,6)});clearTimeout(wheelTimer);wheelTimer=setTimeout(changed,250)},{passive:false});

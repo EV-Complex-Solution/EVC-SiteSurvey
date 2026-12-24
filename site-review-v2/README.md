@@ -8,6 +8,8 @@ V1 (Baseline) เก็บไว้ครบที่ `site-review/` และ c
 - กรอบภาพล็อกขนาดเป็นมิลลิเมตร กรอบที่ไม่พอดีหน้าจะต่อหน้าใหม่ ไม่ย่อกรอบ
 - กดค้างที่กรอบเพื่อเลือกแม่แบบหรือ Create Layout
 - แตะข้อความบนหน้าเพื่อแก้
+- หน้าภาพจำลองพื้นที่: ภาพใหญ่ภาพเดียว ตำแหน่ง รายละเอียด และวางวัตถุโปร่งใส (`src/js/objects.js`, `src/js/scene.js`, `src/assets/objects/`)
+  ฟิลด์: `pages[].layout='scene'`, `place`, `detail`, `photos[0].objects[]`, `assets{}` คลัง PNG ของเครื่องอยู่ใน IndexedDB `object-library`
 
 ## ข้อมูลของ V2 แยกจาก V1
 - IndexedDB `evc-site-review-studio-v2` และ localStorage ที่ลงท้าย `-v2` เปิดครั้งแรกจะคัดลอกร่างจาก V1 ในโดเมนเดียวกัน (อ่านอย่างเดียว ไม่แก้ V1)

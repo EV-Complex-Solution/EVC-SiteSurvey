@@ -21,12 +21,12 @@ function packFrames(frames,kind){const A=areaOf(kind),sheets=[];let rest=frames;
 // One common frame height, as large as possible while everything stays on one sheet of each given paper.
 function sizeFrames(list,kinds){const make=h=>list.map(r=>cleanFrame({w:h*r,h})),cap=Math.min(maxFrame.h,...list.map(r=>maxFrame.w/r));for(let h=cap;h>=30;h-=.5){const f=make(h);if(kinds.every(k=>packFrames(f,k).length===1))return f}return make(30)}
 const defaultFrames=list=>sizeFrames(list,['a4p','a4l']);
-function ensureFrames(p,kind){if(kind==='wide')return;const active=flowSlots(p).slice(0,slotCount(p));if(active.some(j=>!p.photos[j].frame)){const made=defaultFrames(p.layout==='custom'?active.map(j=>{const f=p.photos[j].frame;return f?f.w/f.h:L}):layoutRatios[p.layout]);active.forEach((j,n)=>{p.photos[j].frame??=made[n]})}
+function ensureFrames(p,kind){if(kind==='wide')return;const active=flowSlots(p).slice(0,slotCount(p));if(!isScene(p)&&active.some(j=>!p.photos[j].frame)){const made=defaultFrames(p.layout==='custom'?active.map(j=>{const f=p.photos[j].frame;return f?f.w/f.h:L}):layoutRatios[p.layout]);active.forEach((j,n)=>{p.photos[j].frame??=made[n]})}
  for(const j of freeSlots(p)){const ph=p.photos[j];ph.frame??=cleanFrame({w:90,h:50.63});ph.at??=cleanAt({x:.1,y:.1})}}
 function freePos(ph,kind){const A=areaOf(kind),f=ph.frame,a=cleanAt(ph.at);return {...f,x:mm((A.w-f.w)*a.x),y:mm((A.h-f.h-captionH)*a.y)}}
 
 /* ---------- sheets: what is shown, numbered and exported ---------- */
-function pageParts(i,draft=d){const p=draft.pages[i];if(!isA4(draft))return [{items:activeSlots(p).map(j=>({j})),used:0}];const parts=packFrames(flowSlots(p).slice(0,slotCount(p)).map(j=>({...p.photos[j].frame,j})),draft.paper);parts[0].items.push(...freeSlots(p).map(j=>({j,...freePos(p.photos[j],draft.paper),free:true})));return parts}
+function pageParts(i,draft=d){const p=draft.pages[i];if(!isA4(draft))return [{items:activeSlots(p).map(j=>({j})),used:0}];const parts=isScene(p)?[sceneFrame(p,draft.paper)].map(f=>({items:[f],used:f.y+f.h})):packFrames(flowSlots(p).slice(0,slotCount(p)).map(j=>({...p.photos[j].frame,j})),draft.paper);parts[0].items.push(...freeSlots(p).map(j=>({j,...freePos(p.photos[j],draft.paper),free:true})));return parts}
 const sheetList=(draft=d)=>allowedPages(draft).flatMap(i=>pageParts(i,draft).map((_,n)=>({i,part:n})));
 const sheetAt=(i,n,list=sheetList())=>list.findIndex(s=>s.i===i&&s.part===n);
 const partOf=(i,j)=>Math.max(0,pageParts(i).findIndex(s=>s.items.some(x=>x.j===j)));
@@ -41,9 +41,7 @@ function applyLayout(p,spec,kind=d.paper){const n=spec.layout==='custom'?spec.fr
  p.layout=spec.layout;if(spec.layout==='custom')p.count=n;else delete p.count;if(kind==='wide')return;const made=spec.frames||defaultFrames(layoutRatios[spec.layout]);made.forEach((f,k)=>{const ph=p.photos[flow[k]];if(!ph)return;reframe(ph,ph.frame,f);ph.frame={...f}})}
 const newKey=()=>'extra-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
 const blankPage=(title='',base='')=>({key:newKey(),...(base?{base}:{}),title,subtitle:'',notes:'',layout:'onelandscape',photos:Array.from({length:4},blankPhoto)});
-const copyPage=p=>({...p,photos:p.photos.map(ph=>({...ph,marks:ph.marks.map(m=>({...m,...(m.length?{length:{...m.length}}:{})})),...(ph.view?{view:{...ph.view}}:{}),...(ph.box?{box:{...ph.box}}:{}),...(ph.frame?{frame:{...ph.frame}}:{}),...(ph.at?{at:{...ph.at}}:{})}))});
+const copyPage=p=>({...p,photos:p.photos.map(ph=>({...ph,marks:ph.marks.map(m=>({...m,...(m.length?{length:{...m.length}}:{})})),...(ph.view?{view:{...ph.view}}:{}),...(ph.box?{box:{...ph.box}}:{}),...(ph.frame?{frame:{...ph.frame}}:{}),...(ph.at?{at:{...ph.at}}:{}),...(ph.objects?{objects:copyObjects(ph.objects)}:{})}))});
 
 /* ---------- small drawing of the sheets, for the layout dialog ---------- */
 function sheetSvg(frames,kind){const {w,h}=papers[kind];return packFrames(frames.map((f,j)=>({...f,j})),kind).map(s=>'<svg class="sheet" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+papers[kind].name+' '+s.items.length+' กรอบ"><rect width="'+w+'" height="'+h+'" fill="#fff"/><rect width="'+w*.4+'" height="15" fill="#1f2022"/><rect x="'+side+'" y="21" width="'+w*.4+'" height="6" fill="#d3d3d8"/>'+s.items.map(f=>'<g transform="translate('+(side+f.x)+' '+(33+f.y)+')"><rect width="'+f.w+'" height="'+f.h+'" fill="#f6d5d9" stroke="#e60018" stroke-width="1.5"/><rect y="'+f.h+'" width="'+f.w+'" height="'+captionH+'" fill="#fff" stroke="#e60018" stroke-width="1"/><text x="'+f.w/2+'" y="'+(f.h/2+7)+'" font-size="20" text-anchor="middle" fill="#b40015">'+(f.j+1)+'</text></g>').join('')+'<rect x="'+side+'" y="'+(h-11)+'" width="'+(w-2*side)+'" height="1.2" fill="#b9b9bf"/></svg>').join('')}
-
-d=fresh();

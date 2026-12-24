@@ -22,7 +22,7 @@ const enabledKeys=()=>allowedPages(d).map(i=>pageKey(d,i));
 function insertPage(p,after=idx){const keys=enabledKeys();d.pages.splice(after+1,0,p);setPages([...keys,p.key]);idx=after+1;part=0;slot=activeSlots(p)[0]??0;selectedMark=-1;start=null;changed()}
 async function pageOp(op,i){const p=d.pages[i];if(!p)return;closeInline();
  if(op==='copy'){if(d.pages.length>=maxPages)return;const n=copyPage(p),base=p.base||(fixedKeys.includes(p.key)?p.key:'');n.key=newKey();if(base)n.base=base;insertPage(n,i);toast('ทำสำเนาหน้าแล้ว');return}
- if(op==='delete'){if(d.pages.length<2)return;const used=p.notes||p.title||p.subtitle||p.photos.some(x=>x.src||x.title||x.caption);
+ if(op==='delete'){if(d.pages.length<2)return;const used=p.notes||p.place||p.detail||p.title||p.subtitle||p.photos.some(x=>x.src||x.title||x.caption);
   if(used&&!await confirmAsk({title:'ลบหน้านี้?',text:'“'+safeTitle(i)+'” รูปและเครื่องหมายในหน้านี้จะหายจากเอกสาร กดย้อนกลับได้ก่อนปิดแอป',ok:'ลบหน้า',danger:true}))return;
   const at=d.pages.indexOf(p);if(at<0)return;const keys=enabledKeys().filter(k=>k!==p.key);d.pages.splice(at,1);setPages(keys.length?keys:[d.pages[0].key]);if(idx>at||idx>=d.pages.length)idx--;const all=allowedPages(d);if(!all.includes(idx))idx=all.find(n=>n>=idx)??all.at(-1);part=0;slot=activeSlots(d.pages[idx])[0]??0;selectedMark=-1;start=null;if(tool==='markmove')tool='inspect';changed();toast('ลบหน้าแล้ว กดย้อนกลับได้');return}
  const to=i+(op==='up'?-1:1);if(to<0||to>=d.pages.length)return;const keys=enabledKeys(),now=d.pages[idx];d.pages.splice(i,1);d.pages.splice(to,0,p);setPages(keys);idx=d.pages.indexOf(now);changed()}
@@ -37,7 +37,7 @@ async function setPaper(kind){if(!papers[kind]||kind===d.paper||paperBusy)return
   const from=d.paper,sizes=await wideFrames();if(d!==draft)return;
   for(const [i,p] of d.pages.entries()){
    if(from==='wide'){for(const j of freeSlots(p)){const ph=p.photos[j],b=cleanBox(ph.box),s=sizes[i][j]||{w:16,h:9};if(!ph.frame){const w=b.w/100*areaOf(kind).w;ph.frame=cleanFrame({w,h:w*s.h/s.w});ph.at=cleanAt({x:b.x/Math.max(1,100-b.w),y:b.y/Math.max(1,100-b.h)})}}ensureFrames(p,kind)}
-   for(const [j,s] of Object.entries(sizes[i])){const ph=p.photos[j];if(ph.frame)from==='wide'?reframe(ph,s,ph.frame):reframe(ph,ph.frame,s)}}
+   for(const [j,s] of Object.entries(sizes[i])){const ph=p.photos[j],f=isScene(p)&&+j===0?sceneFrame(p,from==='wide'?kind:from):ph.frame;if(f)from==='wide'?reframe(ph,s,f):reframe(ph,f,s)}}
  }finally{paperBusy=false}}
  d.paper=ui.paper=kind;saveUi();part=0;start=null;changed();
  const extra=allowedPages(d).reduce((n,i)=>n+pageParts(i).length-1,0);toast(extra?'กรอบบางหน้าไม่พอดี จัดต่อหน้าใหม่ให้ '+extra+' หน้า ขนาดกรอบเท่าเดิม':'เปลี่ยนเป็น '+paperOf().name+' แล้ว ภาพในกรอบเหมือนเดิม')}
@@ -48,7 +48,7 @@ const ratioName=f=>Object.entries(ratios).find(([,r])=>Math.abs(f.w/f.h-r)<.02)?
 const ly={mode:'page',pick:'',across:0,down:4,wide:'16:9',tall:'9:16',order:'across',size:'both'};
 function layoutSpec(){if(ly.pick!=='custom')return ly.pick?{layout:ly.pick}:null;const A=Array(ly.across).fill(ratios[ly.wide]),B=Array(ly.down).fill(ratios[ly.tall]);let list=ly.order==='down'?[...B,...A]:[...A,...B];if(ly.order==='mix'){list=[];for(let n=0;n<Math.max(A.length,B.length);n++)list.push(...A.slice(n,n+1),...B.slice(n,n+1))}
  return list.length?{layout:'custom',frames:sizeFrames(list,ly.size==='this'?[isA4()?d.paper:'a4l']:['a4p','a4l'])}:null}
-function openLayouts(mode){closeInline();ly.mode=mode;ly.pick=mode==='add'?'onelandscape':d.pages[idx].layout;if(mode==='page'&&ly.pick==='custom'){const p=d.pages[idx],f=flowSlots(p).slice(0,p.count).map(j=>p.photos[j].frame);ly.across=Math.min(8,f.filter(x=>x.w>=x.h).length);ly.down=Math.min(8,f.filter(x=>x.w<x.h).length)}
+function openLayouts(mode){closeInline();ly.mode=mode;ly.pick=mode==='add'?'onelandscape':isScene(d.pages[idx])?'':d.pages[idx].layout;if(mode==='page'&&ly.pick==='custom'){const p=d.pages[idx],f=flowSlots(p).slice(0,p.count).map(j=>p.photos[j].frame);ly.across=Math.min(8,f.filter(x=>x.w>=x.h).length);ly.down=Math.min(8,f.filter(x=>x.w<x.h).length)}
  $('lyTitle').textContent=mode==='add'?'เพิ่มหน้า':'เลย์เอาต์กรอบภาพ';$('lyPageFields').hidden=mode!=='add';$('lyHere').hidden=mode==='add';$('lyKind').value='';$('lyName').value='หน้าเพิ่มเติม';$('lyError').textContent='';drawLayouts();$('layoutDialog').showModal();$('layoutDialog').scrollTop=0}
 function drawLayouts(){const a4=isA4();if(!a4&&ly.pick==='custom')ly.pick='';
  $('lyStandard').innerHTML=Object.entries(layouts).map(([id,x])=>'<button type="button" class="layoutbtn '+(id===ly.pick?'active':'')+'" data-pick="'+id+'" aria-pressed="'+(id===ly.pick)+'"><span class="layout-icon '+id+'">'+'<i></i>'.repeat(x[1])+'</span>'+x[0]+'</button>').join('');
@@ -74,17 +74,17 @@ $('lyName').oninput=()=>{$('lyError').textContent=''};$('lyClose').onclick=()=>$
 for(const b of document.querySelectorAll('[data-layouts]'))b.onclick=()=>openLayouts('page');
 
 /* ---------- text on the page ---------- */
-const inlineKinds={title:['pageTitle','หัวข้อใหญ่',100],subtitle:['pageSubtitle','หัวข้อย่อย',140],notes:['notes','ข้อมูลประจำหน้า',0],photo:['photoTitle','ชื่อภาพ',90],caption:['caption','คำอธิบายภาพ',180]};
+const inlineKinds={title:['pageTitle','หัวข้อใหญ่',100],subtitle:['pageSubtitle','หัวข้อย่อย',140],notes:['notes','ข้อมูลประจำหน้า',0],photo:['photoTitle','ชื่อภาพ',90],caption:['caption','คำอธิบายภาพ',180],place:['scenePlace','ตำแหน่งติดตั้ง',140],detail:['sceneDetail','รายละเอียดพื้นที่',500]},longText=['notes','detail'];
 let inline=null;
 function openInline(kind,j){const def=inlineKinds[kind];if(!def)return;closeInline();const el=(j>=0?stageEl.querySelector('[data-frame="'+j+'"]'):stageEl)?.querySelector('[data-edit="'+kind+'"]');if(!el)return;const source=$(def[0]),box=$('inlineEdit'),text=$('inlineText'),r=el.getBoundingClientRect(),w=$('work').getBoundingClientRect();
- inline={kind,source,was:source.value};$('inlineLabel').textContent=def[1];if(def[2])text.maxLength=def[2];else text.removeAttribute('maxlength');text.value=source.value;text.placeholder=el.textContent||def[1];text.rows=kind==='notes'?3:kind==='caption'?2:1;box.hidden=false;
+ inline={kind,source,was:source.value};$('inlineLabel').textContent=def[1];if(def[2])text.maxLength=def[2];else text.removeAttribute('maxlength');text.value=source.value;text.placeholder=el.textContent||def[1];text.rows=longText.includes(kind)?3:kind==='caption'?2:1;box.hidden=false;
  const width=clamp(r.width+16,Math.min(280,w.width-16),w.width-16),h=box.offsetHeight;box.style.width=width+'px';box.style.left=clamp(r.left-w.left+r.width/2-width/2,8,w.width-width-8)+'px';box.style.top=clamp(r.top-w.top-24,4,Math.max(4,w.height-h-4))+'px';text.focus();text.setSelectionRange(text.value.length,text.value.length)}
 function closeInline(){if(!inline)return;inline=null;$('inlineEdit').hidden=true}
-$('inlineText').oninput=()=>{if(!inline)return;if(inline.kind!=='notes'&&/\n/.test($('inlineText').value))$('inlineText').value=$('inlineText').value.replace(/\n+/g,' ');inline.source.value=$('inlineText').value;inline.source.dispatchEvent(new Event('input'))};
-$('inlineText').onkeydown=e=>{if(e.isComposing||!inline)return;if(e.key==='Escape'){$('inlineText').value=inline.was;$('inlineText').oninput();closeInline()}else if(e.key==='Enter'&&inline.kind!=='notes'){e.preventDefault();closeInline()}};
+$('inlineText').oninput=()=>{if(!inline)return;if(!longText.includes(inline.kind)&&/\n/.test($('inlineText').value))$('inlineText').value=$('inlineText').value.replace(/\n+/g,' ');inline.source.value=$('inlineText').value;inline.source.dispatchEvent(new Event('input'))};
+$('inlineText').onkeydown=e=>{if(e.isComposing||!inline)return;if(e.key==='Escape'){$('inlineText').value=inline.was;$('inlineText').oninput();closeInline()}else if(e.key==='Enter'&&!longText.includes(inline.kind)){e.preventDefault();closeInline()}};
 $('inlineText').onblur=()=>closeInline();$('inlineDone').onclick=()=>closeInline();
 
 function renderExtras(sheets){for(const b of $('paperPick').children)b.setAttribute('aria-pressed',String(b.dataset.paper===d.paper));const a4=isA4(),parts=pageParts(idx).length,ph=currentPhoto();
  $('paperNote').textContent=a4?'สลับแนวได้ทุกเมื่อ ขนาดกรอบ ภาพ และเครื่องหมายไม่เปลี่ยน':'ร่างนี้ใช้หน้า 16:9 แบบเดิม เลือก A4 เพื่อใช้กรอบล็อกขนาดและ Create Layout';
- $('frameInfo').hidden=!a4;if(a4&&ph.frame)$('frameInfo').textContent='กรอบ '+ratioName(ph.frame)+' · '+ph.frame.w.toFixed(0)+' × '+ph.frame.h.toFixed(0)+' มม. '+(isFree(d.pages[idx],slot)&&ph.lock===false?'ปลดล็อกขนาด':'ล็อกขนาด')+(parts>1?' · หน้านี้ต่อเป็น '+parts+' หน้า':'')}
+ $('frameInfo').hidden=!a4;if(isScene(d.pages[idx])&&slot===0)$('frameInfo').textContent='ภาพใหญ่ภาพเดียว ใช้สัดส่วนตามรูปต้นฉบับ';else if(a4&&ph.frame)$('frameInfo').textContent='กรอบ '+ratioName(ph.frame)+' · '+ph.frame.w.toFixed(0)+' × '+ph.frame.h.toFixed(0)+' มม. '+(isFree(d.pages[idx],slot)&&ph.lock===false?'ปลดล็อกขนาด':'ล็อกขนาด')+(parts>1?' · หน้านี้ต่อเป็น '+parts+' หน้า':'')}
 $('frameLock').onchange=()=>{const ph=currentPhoto();if($('frameLock').checked)delete ph.lock;else ph.lock=false;changed()};

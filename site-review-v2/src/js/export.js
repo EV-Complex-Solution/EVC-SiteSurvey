@@ -13,7 +13,8 @@ function textLines(node){ // one text node -> [{text,left,right,top,bottom}] as 
 
 function paintNode(ctx,el,o){ // o:{x,y} client origin; ctx is already scaled to CSS px
  const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return;const r=el.getBoundingClientRect(),alpha=Number(cs.opacity);
- if(alpha<1&&!o.layer){const m=ctx.getTransform(),c=document.createElement('canvas');c.width=ctx.canvas.width;c.height=ctx.canvas.height;const x=c.getContext('2d');x.setTransform(m);paintNode(x,el,{...o,layer:true});ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha*=alpha;ctx.drawImage(c,0,0);ctx.restore();c.width=0;return}
+ if(alpha<1&&!o.layer&&!el.classList.contains('obj')){const m=ctx.getTransform(),c=document.createElement('canvas');c.width=ctx.canvas.width;c.height=ctx.canvas.height;const x=c.getContext('2d');x.setTransform(m);paintNode(x,el,{...o,layer:true});ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha*=alpha;ctx.drawImage(c,0,0);ctx.restore();c.width=0;return}
+ if(el.classList.contains('obj')){paintObject(ctx,el,o);return}
  const child={x:o.x,y:o.y},X=r.left-o.x,Y=r.top-o.y,W=r.width,H=r.height;
  if(el.tagName==='IMG'){if(el.naturalWidth)ctx.drawImage(el,X,Y,W,H);return}
  if(el.tagName==='svg'){paintSvg(ctx,el,X,Y,W,H);return}
